@@ -1,0 +1,99 @@
+<main class="page-shell">
+	<header class="page-header">
+		<div>
+			<p class="eyebrow">People operations</p>
+			<h1>Employee directory</h1>
+			<p class="subtitle">Create, update, and manage employee records from one place.</p>
+		</div>
+		
+	</header>
+
+	<!-- <p class="message success" *ngIf="successMessage">{{ successMessage }}</p>
+	<p class="message error" *ngIf="errorMessage">{{ errorMessage }}</p> -->
+
+	<section class="form-panel">
+		<div class="section-heading">
+			<div>
+				<p class="eyebrow">{{ editingId ? 'Edit record' : 'New record' }}</p>
+				<h2>{{ editingId ? 'Update employee' : 'Add an employee' }}</h2>
+			</div>
+			<button class="button button-quiet" type="button" *ngIf="editingId" (click)="resetForm()">Cancel edit</button>
+		</div>
+
+		<form [formGroup]="employeeForm" (ngSubmit)="submit()">
+			<div class="form-grid">
+				<label>First name <input formControlName="firstName" ></label><br>
+				<label>Last name <input formControlName="lastName" ></label><br>
+				<label>Email <input type="email" formControlName="email" ></label><br>
+				<label>Phone <input formControlName="phone" ></label><br>
+				<label>Date of birth <input type="date" formControlName="dob"></label><br>
+				<label>Joining date <input type="date" formControlName="joiningDate"></label><br>
+				<label>Salary <input type="number" formControlName="salary" min="0"></label><br>
+				<label>Experience (years) <input type="number" formControlName="experienceYears" min="0"></label><br>
+				<label>Department <select formControlName="department"><option *ngFor="let item of departments" [value]="item">{{ item }}</option></select></label><br>
+				<label>Designation <select formControlName="designation"><option *ngFor="let item of designations" [value]="item">{{ item }}</option></select></label><br>
+				<label>Employment type <select formControlName="employmentType"><option *ngFor="let item of employmentTypes" [value]="item">{{ item }}</option></select></label><br>
+				<label>Work location <select formControlName="workLocation"><option *ngFor="let item of workLocations" [value]="item">{{ item }}</option></select></label><br>
+				<label>Blood group <select formControlName="bloodGroup"><option *ngFor="let item of bloodGroups" [value]="item">{{ item }}</option></select></label><br>
+				<fieldset><legend>Gender</legend><label *ngFor="let item of genders"><input type="radio" formControlName="gender" [value]="item"> {{ item }}</label></fieldset><br>
+				<fieldset><legend>Work mode</legend><label *ngFor="let item of workModes"><input type="radio" formControlName="workMode" [value]="item"> {{ item }}</label></fieldset><br>
+				<fieldset><legend>Marital status</legend><label *ngFor="let item of maritalStatuses"><input type="radio" formControlName="maritalStatus" [value]="item"> {{ item }}</label></fieldset><br>
+				<label>ZIP code <input formControlName="zipCode" ></label><br>
+				<label>Profile image URL <input formControlName="profilePicture" ></label><br>
+				<label>Resume filename <input formControlName="resumeDocument" ></label><br>
+				<label class="wide">Address <textarea formControlName="address" rows="2" ></textarea></label><br>
+				<fieldset class="wide"><legend>Skills</legend><label *ngFor="let item of skillsList"><input type="checkbox" [checked]="selectedSkills.includes(item)" (change)="toggleSkill(item, $event)"> {{ item }}</label></fieldset><br>
+			</div><br>
+			<label class="active-toggle"><input type="checkbox" formControlName="isActive"> Active employee</label>
+			<div class="form-actions">
+				<button class="button button-primary" type="submit">{{ editingId ? 'Save changes' : 'Create employee' }}</button>
+				<button class="button button-quiet" type="button" *ngIf="!editingId" (click)="resetForm()">Clear form</button>
+			</div>
+		</form>
+	</section>
+
+	<section>
+	
+
+			<div class="section-heading">
+			<div><p class="eyebrow">Records</p><h2>All employees</h2></div>
+			<span class="loading" *ngIf="loading">Loading...</span>
+		</div>
+		<div class="empty-state" *ngIf="!loading && employees.length === 0">No employees found.</div>
+		<div class="table-wrap" *ngIf="employees.length > 0">
+			<table>
+				<thead><tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th>Phone</th><th>Date of birth</th><th>Joining date</th><th>Salary</th><th>Experience</th><th>Address</th><th>ZIP code</th><th>Department</th><th>Designation</th><th>Employment type</th><th>Work location</th><th>Blood group</th><th>Gender</th><th>Work mode</th><th>Marital status</th><th>Profile picture</th><th>Resume document</th><th>Active</th><th>Skills</th><th>Actions</th></tr></thead>
+				<tbody>
+					<tr *ngFor="let employee of employees">
+						<td>{{ employee.id }}</td>
+						<td>{{ employee.firstName }}</td>
+						<td>{{ employee.lastName }}</td>
+						<td>{{ employee.email }}</td>
+						<td>{{ employee.phone }}</td>
+						<td>{{ employee.dob }}</td>
+						<td>{{ employee.joiningDate }}</td>
+						<td>{{ employee.salary }}</td>
+						<td>{{ employee.experienceYears }}</td>
+						<td>{{ employee.address }}</td>
+						<td>{{ employee.zipCode }}</td>
+						<td>{{ employee.department }}</td>
+						<td>{{ employee.designation }}</td>
+						<td>{{ employee.employmentType }}</td>
+						<td>{{ employee.workLocation }}</td>
+						<td>{{ employee.bloodGroup }}</td>
+						<td>{{ employee.gender }}</td>
+						<td>{{ employee.workMode }}</td>
+						<td>{{ employee.maritalStatus }}</td>
+						<td>{{ employee.profilePicture }}</td>
+						<td>{{ employee.resumeDocument }}</td>
+						<td><span class="status" [class.inactive]="!employee.isActive">{{ employee.isActive ? 'Active' : 'Inactive' }}</span></td>
+						<td>{{ employee.skills?.join(', ') || '-' }}</td>
+						<td class="actions"><button class="icon-button" type="button" title="Edit employee" (click)="editEmployee(employee)">Edit</button><button class="icon-button danger" type="button" title="Delete employee" (click)="deleteEmployee(employee)">Delete</button></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		
+		
+	</section>
+</main>
