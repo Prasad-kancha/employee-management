@@ -1,0 +1,17 @@
+.employee-form-body {
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.form-check-inline {
+  margin-right: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.popup-icon {
+  font-size: 3rem;
+}

@@ -1,99 +1,194 @@
-<main class="page-shell">
-	<header class="page-header">
-		<div>
-			<p class="eyebrow">People operations</p>
-			<h1>Employee directory</h1>
-			<p class="subtitle">Create, update, and manage employee records from one place.</p>
-		</div>
-		
-	</header>
+<div class="employee-page container-fluid py-4">
+  <!-- ===================================================== -->
+  <!-- HEADER -->
+  <!-- ===================================================== -->
 
-	<!-- <p class="message success" *ngIf="successMessage">{{ successMessage }}</p>
-	<p class="message error" *ngIf="errorMessage">{{ errorMessage }}</p> -->
+  <div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <!-- //<p class="text-muted mb-1">People operations</p> -->
 
-	<section class="form-panel">
-		<div class="section-heading">
-			<div>
-				<p class="eyebrow">{{ editingId ? 'Edit record' : 'New record' }}</p>
-				<h2>{{ editingId ? 'Update employee' : 'Add an employee' }}</h2>
-			</div>
-			<button class="button button-quiet" type="button" *ngIf="editingId" (click)="resetForm()">Cancel edit</button>
-		</div>
+      <h1 class="h3 mb-1">Employee Management </h1>
 
-		<form [formGroup]="employeeForm" (ngSubmit)="submit()">
-			<div class="form-grid">
-				<label>First name <input formControlName="firstName" ></label><br>
-				<label>Last name <input formControlName="lastName" ></label><br>
-				<label>Email <input type="email" formControlName="email" ></label><br>
-				<label>Phone <input formControlName="phone" ></label><br>
-				<label>Date of birth <input type="date" formControlName="dob"></label><br>
-				<label>Joining date <input type="date" formControlName="joiningDate"></label><br>
-				<label>Salary <input type="number" formControlName="salary" min="0"></label><br>
-				<label>Experience (years) <input type="number" formControlName="experienceYears" min="0"></label><br>
-				<label>Department <select formControlName="department"><option *ngFor="let item of departments" [value]="item">{{ item }}</option></select></label><br>
-				<label>Designation <select formControlName="designation"><option *ngFor="let item of designations" [value]="item">{{ item }}</option></select></label><br>
-				<label>Employment type <select formControlName="employmentType"><option *ngFor="let item of employmentTypes" [value]="item">{{ item }}</option></select></label><br>
-				<label>Work location <select formControlName="workLocation"><option *ngFor="let item of workLocations" [value]="item">{{ item }}</option></select></label><br>
-				<label>Blood group <select formControlName="bloodGroup"><option *ngFor="let item of bloodGroups" [value]="item">{{ item }}</option></select></label><br>
-				<fieldset><legend>Gender</legend><label *ngFor="let item of genders"><input type="radio" formControlName="gender" [value]="item"> {{ item }}</label></fieldset><br>
-				<fieldset><legend>Work mode</legend><label *ngFor="let item of workModes"><input type="radio" formControlName="workMode" [value]="item"> {{ item }}</label></fieldset><br>
-				<fieldset><legend>Marital status</legend><label *ngFor="let item of maritalStatuses"><input type="radio" formControlName="maritalStatus" [value]="item"> {{ item }}</label></fieldset><br>
-				<label>ZIP code <input formControlName="zipCode" ></label><br>
-				<label>Profile image URL <input formControlName="profilePicture" ></label><br>
-				<label>Resume filename <input formControlName="resumeDocument" ></label><br>
-				<label class="wide">Address <textarea formControlName="address" rows="2" ></textarea></label><br>
-				<fieldset class="wide"><legend>Skills</legend><label *ngFor="let item of skillsList"><input type="checkbox" [checked]="selectedSkills.includes(item)" (change)="toggleSkill(item, $event)"> {{ item }}</label></fieldset><br>
-			</div><br>
-			<label class="active-toggle"><input type="checkbox" formControlName="isActive"> Active employee</label>
-			<div class="form-actions">
-				<button class="button button-primary" type="submit">{{ editingId ? 'Save changes' : 'Create employee' }}</button>
-				<button class="button button-quiet" type="button" *ngIf="!editingId" (click)="resetForm()">Clear form</button>
-			</div>
-		</form>
-	</section>
+      <!-- <p class="text-muted mb-0">Create, update, and manage employee records.</p> -->
+    </div>
 
-	<section>
-	
+    <button type="button" class="btn btn-primary" (click)="addEmployee()">
+      <i class="bi bi-plus-lg me-2"></i>
 
-			<div class="section-heading">
-			<div><p class="eyebrow">Records</p><h2>All employees</h2></div>
-			<span class="loading" *ngIf="loading">Loading...</span>
-		</div>
-		<div class="empty-state" *ngIf="!loading && employees.length === 0">No employees found.</div>
-		<div class="table-wrap" *ngIf="employees.length > 0">
-			<table>
-				<thead><tr><th>ID</th><th>First name</th><th>Last name</th><th>Email</th><th>Phone</th><th>Date of birth</th><th>Joining date</th><th>Salary</th><th>Experience</th><th>Address</th><th>ZIP code</th><th>Department</th><th>Designation</th><th>Employment type</th><th>Work location</th><th>Blood group</th><th>Gender</th><th>Work mode</th><th>Marital status</th><th>Profile picture</th><th>Resume document</th><th>Active</th><th>Skills</th><th>Actions</th></tr></thead>
-				<tbody>
-					<tr *ngFor="let employee of employees">
-						<td>{{ employee.id }}</td>
-						<td>{{ employee.firstName }}</td>
-						<td>{{ employee.lastName }}</td>
-						<td>{{ employee.email }}</td>
-						<td>{{ employee.phone }}</td>
-						<td>{{ employee.dob }}</td>
-						<td>{{ employee.joiningDate }}</td>
-						<td>{{ employee.salary }}</td>
-						<td>{{ employee.experienceYears }}</td>
-						<td>{{ employee.address }}</td>
-						<td>{{ employee.zipCode }}</td>
-						<td>{{ employee.department }}</td>
-						<td>{{ employee.designation }}</td>
-						<td>{{ employee.employmentType }}</td>
-						<td>{{ employee.workLocation }}</td>
-						<td>{{ employee.bloodGroup }}</td>
-						<td>{{ employee.gender }}</td>
-						<td>{{ employee.workMode }}</td>
-						<td>{{ employee.maritalStatus }}</td>
-						<td>{{ employee.profilePicture }}</td>
-						<td>{{ employee.resumeDocument }}</td>
-						<td><span class="status" [class.inactive]="!employee.isActive">{{ employee.isActive ? 'Active' : 'Inactive' }}</span></td>
-						<td>{{ employee.skills?.join(', ') || '-' }}</td>
-						<td class="actions"><button class="icon-button" type="button" title="Edit employee" (click)="editEmployee(employee)">Edit</button><button class="icon-button danger" type="button" title="Delete employee" (click)="deleteEmployee(employee)">Delete</button></td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
-		
-		
-	</section>
-</main>
+      Add Employee
+    </button>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- LOADING -->
+  <!-- ===================================================== -->
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status"></div>
+
+    <p class="mt-2 mb-0">Loading employees...</p>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- EMPTY STATE -->
+  <!-- ===================================================== -->
+
+  <div *ngIf="!loading && !errorMessage && employees.length === 0" class="alert alert-info">
+    No employees found.
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- EMPLOYEE TABLE -->
+  <!-- ===================================================== -->
+
+  <div *ngIf="!loading && employees.length > 0" class="table-card">
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered align-middle mb-0 employee-table">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" class="text-center">#</th>
+
+            <th scope="col">Name</th>
+
+            <th scope="col">Email</th>
+
+            <th scope="col">Department</th>
+
+            <th scope="col">Designation</th>
+
+            <th scope="col">Employment Type</th>
+
+            <th scope="col">Work Location</th>
+
+            <th scope="col" class="text-center actions-column">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let employee of employees; let i = index; trackBy: trackByEmployeeId">
+            <td class="text-center">
+              {{ i + 1 }}
+            </td>
+
+            <td class="fw-medium">
+              {{ employee.firstName }}
+              {{ employee.lastName }}
+            </td>
+
+            <td>
+              {{ employee.email }}
+            </td>
+
+            <td>
+              {{ employee.department }}
+            </td>
+
+            <td>
+              {{ employee.designation }}
+            </td>
+
+            <td>
+              {{ employee.employmentType }}
+            </td>
+
+            <td>
+              {{ employee.workLocation }}
+            </td>
+
+            <!-- ACTIONS -->
+
+            <td class="text-center">
+              <div class="d-inline-flex gap-2">
+                <!-- EDIT -->
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-primary action-button"
+                  title="Edit employee"
+                  aria-label="Edit employee"
+                  (click)="editEmployee(employee)"
+                >
+                  <i class="bi bi-pencil-fill"> </i>
+                </button>
+
+                <!-- DELETE -->
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-danger action-button"
+                  title="Delete employee"
+                  aria-label="Delete employee"
+                  (click)="deleteEmployee(employee)"
+                >
+                  <i class="bi bi-trash-fill"> </i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- DELETE CONFIRMATION MODAL -->
+  <!-- ===================================================== -->
+
+  <ng-template #confirmTemplate let-modal>
+    <div class="modal-header">
+      <h5 class="modal-title">Delete Employee</h5>
+
+      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+    </div>
+
+    <div class="modal-body text-center py-4">
+      <i class="bi bi-exclamation-triangle-fill text-warning popup-icon"> </i>
+
+      <p class="mb-0 mt-3">
+        Are you sure you want to delete
+
+        <strong>
+          {{ pendingDeleteEmployee?.firstName }}
+          {{ pendingDeleteEmployee?.lastName }}
+        </strong>
+
+        ?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+
+      <button type="button" class="btn btn-danger" (click)="modal.close(true)">Delete</button>
+    </div>
+  </ng-template>
+
+  <!-- ===================================================== -->
+  <!-- SUCCESS / ERROR POPUP -->
+  <!-- ===================================================== -->
+
+  <ng-template #messageTemplate let-modal>
+    <div class="modal-header">
+      <h5 class="modal-title">
+        {{ popupType === 'success' ? 'Success' : 'Error' }}
+      </h5>
+
+      <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+    </div>
+
+    <div class="modal-body text-center py-4">
+      <i
+        class="popup-icon bi"
+        [class.bi-check-circle-fill]="popupType === 'success'"
+        [class.text-success]="popupType === 'success'"
+        [class.bi-x-circle-fill]="popupType === 'error'"
+        [class.text-danger]="popupType === 'error'"
+      >
+      </i>
+
+      <p class="mb-0 mt-3">
+        {{ popupMessage }}
+      </p>
+    </div>
+  </ng-template>
+</div>

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Employeeform } from './employeeform/employeeform';
+//import { EmployeeModal } from './employee-modal/employee-modal';
 
 export const routes: Routes = [
 	{ 
@@ -8,13 +9,13 @@ export const routes: Routes = [
 		pathMatch: 'full' 
 	},
 	{ 
-		path: 'employees', 
-		component: Employeeform 
-	},
-	{ 
 		path: 'employee', 
 		component: Employeeform 
-	}, 
+	},
+	// { 
+	// 	path: 'employeeform', 
+	// 	component: EmployeeModal
+	// }, 
 	{ 
 		path: '**', 
 		redirectTo: 'employee' 

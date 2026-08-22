@@ -1,20 +1,45 @@
-.page-shell {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
+.employee-page {
+  min-height: 100vh;
+  background: #f8f9fa;
 }
 
-.form-grid {
-  width: min(600px, 100%);
-  box-sizing: border-box;
-  background-color: rgb(206, 210, 214);
+.page-header {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 20px 24px;
 }
 
-.table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
+.table-card {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  overflow: hidden;
 }
 
-.table-wrap table {
-  min-width: 1800px;
+.employee-table {
+  min-width: 980px;
+}
+
+.employee-table th,
+.employee-table td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.actions-column {
+  width: 130px;
+}
+
+.action-button {
+  width: 36px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-icon {
+  font-size: 3rem;
 }

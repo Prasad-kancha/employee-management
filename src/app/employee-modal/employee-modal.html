@@ -1,0 +1,546 @@
+<div class="modal-header">
+  <div>
+    <p class="text-muted mb-1 small">Employee Management</p>
+
+    <h4 class="modal-title mb-0">
+      {{ formTitle }}
+    </h4>
+  </div>
+
+  <button
+    type="button"
+    class="btn-close"
+    aria-label="Close"
+    [disabled]="submitting"
+    (click)="cancel()"
+  ></button>
+</div>
+
+<div class="modal-body employee-form-body">
+  <form [formGroup]="employeeForm" (ngSubmit)="submit()" novalidate>
+    <div class="row g-3">
+      <!-- FIRST NAME -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          First Name
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="text"
+          formControlName="firstName"
+          placeholder="Enter first name"
+          [class.is-invalid]="isFieldInvalid('firstName')"
+        />
+
+        <div class="invalid-feedback">First name is required.</div>
+      </div>
+
+      <!-- LAST NAME -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Last Name
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="text"
+          formControlName="lastName"
+          placeholder="Enter last name"
+          [class.is-invalid]="isFieldInvalid('lastName')"
+        />
+
+        <div class="invalid-feedback">Last name is required.</div>
+      </div>
+
+      <!-- EMAIL -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Email
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="email"
+          formControlName="email"
+          placeholder="Enter email"
+          [class.is-invalid]="isFieldInvalid('email')"
+        />
+
+        <div class="invalid-feedback">
+          <span *ngIf="employeeForm.controls['email'].errors?.['required']">
+            Email is required.
+          </span>
+
+          <span *ngIf="employeeForm.controls['email'].errors?.['email']">
+            Enter a valid email address.
+          </span>
+        </div>
+      </div>
+
+      <!-- PHONE -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Phone
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="text"
+          inputmode="numeric"
+          maxlength="10"
+          formControlName="phone"
+          placeholder="10 digit phone number"
+          [class.is-invalid]="isFieldInvalid('phone')"
+        />
+
+        <div class="invalid-feedback">
+          <span *ngIf="employeeForm.controls['phone'].errors?.['required']">
+            Phone number is required.
+          </span>
+
+          <span *ngIf="employeeForm.controls['phone'].errors?.['pattern']">
+            Enter a valid 10 digit phone number.
+          </span>
+        </div>
+      </div>
+
+      <!-- DOB -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Date of Birth
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="date"
+          formControlName="dob"
+          [class.is-invalid]="isFieldInvalid('dob')"
+        />
+
+        <div class="invalid-feedback">Date of birth is required.</div>
+      </div>
+
+      <!-- JOINING DATE -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Joining Date
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="date"
+          formControlName="joiningDate"
+          [class.is-invalid]="isFieldInvalid('joiningDate')"
+        />
+
+        <div class="invalid-feedback">Joining date is required.</div>
+      </div>
+
+      <!-- SALARY -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Salary
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="number"
+          min="0"
+          formControlName="salary"
+          [class.is-invalid]="isFieldInvalid('salary')"
+        />
+
+        <div class="invalid-feedback">Salary cannot be negative.</div>
+      </div>
+
+      <!-- EXPERIENCE -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Experience (Years)
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="number"
+          min="0"
+          formControlName="experienceYears"
+          [class.is-invalid]="isFieldInvalid('experienceYears')"
+        />
+
+        <div class="invalid-feedback">Experience cannot be negative.</div>
+      </div>
+
+      <!-- ZIP -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          ZIP Code
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          class="form-control"
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          formControlName="zipCode"
+          placeholder="6 digit ZIP code"
+          [class.is-invalid]="isFieldInvalid('zipCode')"
+        />
+
+        <div class="invalid-feedback">
+          <span *ngIf="employeeForm.controls['zipCode'].errors?.['required']">
+            ZIP code is required.
+          </span>
+
+          <span *ngIf="employeeForm.controls['zipCode'].errors?.['pattern']">
+            Enter a valid 6 digit ZIP code.
+          </span>
+        </div>
+      </div>
+
+      <!-- DEPARTMENT -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Department
+          <span class="text-danger">*</span>
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="department"
+          [class.is-invalid]="isFieldInvalid('department')"
+        >
+          <option value="">Select department</option>
+
+          <option *ngFor="let item of departments" [value]="item">
+            {{ item }}
+          </option>
+        </select>
+
+        <div class="invalid-feedback">Please select a department.</div>
+      </div>
+
+      <!-- DESIGNATION -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Designation
+          <span class="text-danger">*</span>
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="designation"
+          [class.is-invalid]="isFieldInvalid('designation')"
+        >
+          <option value="">Select designation</option>
+
+          <option *ngFor="let item of designations" [value]="item">
+            {{ item }}
+          </option>
+        </select>
+
+        <div class="invalid-feedback">Please select a designation.</div>
+      </div>
+
+      <!-- EMPLOYMENT TYPE -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Employment Type
+          <span class="text-danger">*</span>
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="employmentType"
+          [class.is-invalid]="isFieldInvalid('employmentType')"
+        >
+          <option value="">Select employment type</option>
+
+          <option *ngFor="let item of employmentTypes" [value]="item">
+            {{ item }}
+          </option>
+        </select>
+
+        <div class="invalid-feedback">Please select employment type.</div>
+      </div>
+
+      <!-- WORK LOCATION -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Work Location
+          <span class="text-danger">*</span>
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="workLocation"
+          [class.is-invalid]="isFieldInvalid('workLocation')"
+        >
+          <option value="">Select work location</option>
+
+          <option *ngFor="let item of workLocations" [value]="item">
+            {{ item }}
+          </option>
+        </select>
+
+        <div class="invalid-feedback">Please select work location.</div>
+      </div>
+
+      <!-- BLOOD GROUP -->
+
+      <div class="col-md-4">
+        <label class="form-label">
+          Blood Group
+          <span class="text-danger">*</span>
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="bloodGroup"
+          [class.is-invalid]="isFieldInvalid('bloodGroup')"
+        >
+          <option value="">Select blood group</option>
+
+          <option *ngFor="let item of bloodGroups" [value]="item">
+            {{ item }}
+          </option>
+        </select>
+
+        <div class="invalid-feedback">Please select blood group.</div>
+      </div>
+
+      <!-- GENDER -->
+
+      <div class="col-md-4">
+        <label class="form-label d-block">
+          Gender
+          <span class="text-danger">*</span>
+        </label>
+
+        <div class="form-check form-check-inline" *ngFor="let item of genders; let i = index">
+          <input
+            class="form-check-input"
+            type="radio"
+            formControlName="gender"
+            [value]="item"
+            [id]="'gender-' + i"
+          />
+
+          <label class="form-check-label" [for]="'gender-' + i">
+            {{ item }}
+          </label>
+        </div>
+
+        <div class="text-danger small mt-1" *ngIf="isFieldInvalid('gender')">
+          Please select gender.
+        </div>
+      </div>
+
+      <!-- WORK MODE -->
+
+      <div class="col-md-4">
+        <label class="form-label d-block">
+          Work Mode
+          <span class="text-danger">*</span>
+        </label>
+
+        <div class="form-check form-check-inline" *ngFor="let item of workModes; let i = index">
+          <input
+            class="form-check-input"
+            type="radio"
+            formControlName="workMode"
+            [value]="item"
+            [id]="'work-mode-' + i"
+          />
+
+          <label class="form-check-label" [for]="'work-mode-' + i">
+            {{ item }}
+          </label>
+        </div>
+
+        <div class="text-danger small mt-1" *ngIf="isFieldInvalid('workMode')">
+          Please select work mode.
+        </div>
+      </div>
+
+      <!-- MARITAL STATUS -->
+
+      <div class="col-md-4">
+        <label class="form-label d-block">
+          Marital Status
+          <span class="text-danger">*</span>
+        </label>
+
+        <div
+          class="form-check form-check-inline"
+          *ngFor="let item of maritalStatuses; let i = index"
+        >
+          <input
+            class="form-check-input"
+            type="radio"
+            formControlName="maritalStatus"
+            [value]="item"
+            [id]="'marital-' + i"
+          />
+
+          <label class="form-check-label" [for]="'marital-' + i">
+            {{ item }}
+          </label>
+        </div>
+
+        <div class="text-danger small mt-1" *ngIf="isFieldInvalid('maritalStatus')">
+          Please select marital status.
+        </div>
+      </div>
+
+      <!-- ADDRESS -->
+
+      <div class="col-12">
+        <label class="form-label">
+          Address
+          <span class="text-danger">*</span>
+        </label>
+
+        <textarea
+          class="form-control"
+          rows="3"
+          formControlName="address"
+          placeholder="Enter address"
+          [class.is-invalid]="isFieldInvalid('address')"
+        >
+        </textarea>
+
+        <div class="invalid-feedback">Address is required.</div>
+      </div>
+
+      <!-- PROFILE PICTURE -->
+
+      <div class="col-md-6">
+        <label class="form-label"> Profile Picture URL </label>
+
+        <input
+          class="form-control"
+          type="url"
+          formControlName="profilePicture"
+          placeholder="https://..."
+        />
+      </div>
+
+      <!-- RESUME -->
+
+      <div class="col-md-6">
+        <label class="form-label"> Resume Document </label>
+
+        <input
+          class="form-control"
+          type="text"
+          formControlName="resumeDocument"
+          placeholder="resume.pdf"
+        />
+      </div>
+
+      <!-- SKILLS -->
+
+      <div class="col-12">
+        <label class="form-label d-block">
+          Skills
+          <span class="text-danger">*</span>
+        </label>
+
+        <div class="form-check form-check-inline" *ngFor="let item of skillsList; let i = index">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            [checked]="isSkillSelected(item)"
+            (change)="toggleSkill(item, $event)"
+            [id]="'skill-' + i"
+          />
+
+          <label class="form-check-label" [for]="'skill-' + i">
+            {{ item }}
+          </label>
+        </div>
+
+        <div class="text-danger small mt-1" *ngIf="isFieldInvalid('skills')">
+          Select at least one skill.
+        </div>
+      </div>
+
+      <!-- ACTIVE -->
+
+      <div class="col-12">
+        <div class="form-check form-switch">
+          <input
+            id="employeeActive"
+            class="form-check-input"
+            type="checkbox"
+            formControlName="isActive"
+          />
+
+          <label class="form-check-label" for="employeeActive"> Active employee </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="d-flex justify-content-end gap-2 mt-4">
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        [disabled]="submitting"
+        (click)="cancel()"
+      >
+        Cancel
+      </button>
+
+      <button type="submit" class="btn btn-primary" [disabled]="submitting">
+        <span *ngIf="submitting" class="spinner-border spinner-border-sm me-2"> </span>
+
+        {{ isEditMode ? 'Update Employee' : 'Save Employee' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- ===================================================== -->
+<!-- ERROR POPUP -->
+<!-- ===================================================== -->
+
+<ng-template #errorTemplate let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Error</h5>
+
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <div class="modal-body text-center py-4">
+    <i class="bi bi-x-circle-fill text-danger popup-icon"> </i>
+
+    <p class="mt-3 mb-0">
+      {{ errorMessage }}
+    </p>
+  </div>
+</ng-template>
