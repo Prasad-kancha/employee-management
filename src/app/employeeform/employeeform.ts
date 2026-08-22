@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, TemplateRef, ViewChild, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, TemplateRef, ViewChild, inject } from '@angular/core';
 
 import { NgbModal, NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 
@@ -21,6 +21,7 @@ export class Employeeform implements OnInit, OnDestroy {
   private readonly employeeService = inject(EmployeeService);
 
   private readonly modalService = inject(NgbModal);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   private readonly destroy$ = new Subject<void>();
 
@@ -79,6 +80,7 @@ export class Employeeform implements OnInit, OnDestroy {
           this.employees = employees;
 
           this.loading = false;
+          this.cdr.detectChanges();
         },
 
         error: () => {
@@ -87,6 +89,7 @@ export class Employeeform implements OnInit, OnDestroy {
           this.errorMessage = 'Unable to load employees. Please check json-server on port 3000.';
 
           this.openMessagePopup(this.errorMessage, 'error');
+           this.cdr.detectChanges();
         },
       });
   }
